@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sulzer DCWW - Soluções Domésticas</title>
+    <style>
+        /* --- Variáveis de Marca Sulzer --- */
+        :root {
+            --sulzer-blue: #003EA5; /* Azul Oficial */
+            --sulzer-dark: #002C77;
+            --accent-orange: #FF8200; /* Cor de destaque para CTAs */
+            --light-gray: #F4F4F4;
+            --text-color: #333333;
+            --white: #FFFFFF;
+        }
+
+        /* --- Reset e Base --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { line-height: 1.6; color: var(--text-color); background-color: #fff; }
+        a { text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- Botões --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: var(--white);
+        }
+        .btn-primary:hover { background-color: #e67600; transform: translateY(-2px); }
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-left: 10px;
+            background: transparent;
+        }
+        .btn-outline:hover { background-color: var(--white); color: var(--sulzer-blue); }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 24px; font-weight: 900; color: var(--sulzer-blue); letter-spacing: -1px; }
+
+        /* --- Hero Section --- */
+        .hero {
+            /* Placeholder de imagem de fundo com overlay azul */
+            background: linear-gradient(rgba(0, 62, 165, 0.85), rgba(0, 44, 119, 0.9)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 40px; opacity: 0.9; }
+        
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* --- Diferenciais --- */
+        .features { padding: 80px 5%; background-color: var(--white); text-align: center; }
+        .features h2 { color: var(--sulzer-blue); margin-bottom: 50px; font-size: 2.2rem; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .feature-item i { font-size: 40px; color: var(--sulzer-blue); margin-bottom: 20px; display: block; font-style: normal; }
+        .feature-item h3 { margin-bottom: 15px; }
+
+        /* --- Produtos --- */
+        .products { padding: 80px 5%; background-color: var(--light-gray); }
+        .products h2 { text-align: center; color: var(--sulzer-blue); margin-bottom: 10px; font-size: 2.2rem; }
+        .products p.subtitle { text-align: center; margin-bottom: 50px; color: #666; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { 
+            height: 250px; 
+            background-color: #ddd; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #888;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column;}
+        .product-tag { 
+            background-color: var(--sulzer-blue); 
+            color: white; 
+            padding: 5px 10px; 
+            font-size: 0.8rem; 
+            border-radius: 20px; 
+            display: inline-block;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+        .product-card h3 { margin-bottom: 10px; color: var(--sulzer-dark); }
+        .product-card ul { list-style: none; margin: 15px 0; font-size: 0.9rem; color: #555; flex-grow: 1; }
+        .product-card ul li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .product-card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-orange); font-weight: bold; }
+        .product-cta { color: var(--sulzer-blue); font-weight: bold; margin-top: auto; display: inline-block;}
+
+        /* --- Prova Social / Autoridade --- */
+        .authority { padding: 60px 5%; background-color: var(--sulzer-blue); color: var(--white); text-align: center; }
+        .authority-content { max-width: 800px; margin: 0 auto; }
+        .authority h2 { margin-bottom: 20px; }
+
+        /* --- Formulário / CTA Final --- */
+        .contact-section { padding: 80px 5%; display: flex; flex-wrap: wrap; gap: 50px; justify-content: center; align-items: flex-start; }
+        .contact-text { flex: 1; min-width: 300px; max-width: 500px; }
+        .contact-text h2 { color: var(--sulzer-blue); margin-bottom: 20px; line-height: 1.3; }
+        
+        .contact-form { 
+            flex: 1; 
+            min-width: 300px; 
+            max-width: 500px; 
+            background: var(--white); 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+            border-top: 5px solid var(--accent-orange);
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group select { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            font-size: 1rem;
+        }
+        
+        /* --- Footer --- */
+        footer { background-color: #222; color: #aaa; padding: 40px 5%; text-align: center; font-size: 0.9rem; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .btn { width: 100%; margin: 5px 0; text-align: center; }
+            .btn-outline { margin-left: 0; }
+            .contact-section { padding: 40px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">SULZER</div>
+        <a href="#contato" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Encontrar Distribuidor</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Engenharia Suíça para o <br>Conforto do Seu Lar</h1>
+        <p>A linha <strong>Sulzer DCWW</strong> traz a robustez industrial para dentro da sua casa. Bombas submersíveis para drenagem e esgoto com tecnologia anti-entupimento e silêncio absoluto.</p>
+        <div class="hero-buttons">
+            <a href="#produtos" class="btn btn-primary">Ver Modelos</a>
+            <a href="#contato" class="btn btn-outline">Falar com Especialista</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>Por que escolher Sulzer?</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <i>🛡️</i>
+                <h3>Confiabilidade Total</h3>
+                <p>Esqueça manutenções constantes. Nossas bombas são projetadas para durar, usando materiais resistentes à corrosão e desgaste.</p>
+            </div>
+            <div class="feature-item">
+                <i>🔇</i>
+                <h3>Silêncio Absoluto</h3>
+                <p>Operação extremamente silenciosa. Ideal para subsolos, áreas de serviço e residências onde o conforto acústico é prioridade.</p>
+            </div>
+            <div class="feature-item">
+                <i>⚡</i>
+                <h3>Plug & Pump</h3>
+                <p>Instalação simplificada. Nossos sistemas vêm prontos para conectar, economizando tempo e dinheiro na instalação.</p>
+            </div>
+            <div class="feature-item">
+                <i>🌊</i>
+                <h3>Tecnologia Anti-Bloqueio</h3>
+                <p>Sistemas hidráulicos avançados que evitam entupimentos, garantindo o fluxo contínuo mesmo com resíduos sólidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Carousel/Grid -->
+    <section class="products" id="produtos">
+        <h2>Conheça a Linha DCWW</h2>
+        <p class="subtitle">Soluções específicas para água limpa, águas cinzas e esgoto doméstico.</p>
+        
+        <div class="product-grid">
+            <!-- Produto 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Placeholder image -->
+                    <div style="font-size: 3rem;">💧</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-tag">Drenagem (Água Limpa)</span>
+                    <h3>Sulzer Robusta</h3>
+                    <p>A solução ideal para evitar alagamentos em porões e garagens.</p>
+                    <ul>
+                        <li>Chave de nível automática integrada</li>
+                        <li>Remove água até 3mm do chão</li>
+                        <li>Compacta e portátil</li>
+                    </ul>
+                    <a href="#contato" class="product-cta">Solicitar Orçamento →</a>
+                </div>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <div style="font-size: 3rem;">🚿</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-tag">Esgoto / Águas Cinzas</span>
+                    <h3>Sulzer MF (Blue)</h3>
+                    <p>Compacta e potente para bombear efluentes com sólidos.</p>
+                    <ul>
+                        <li>Passagem livre de sólidos (Vortex)</li>
+                        <li>Ideal para lavanderias e fossas</li>
+                        <li>Cabo com vedação hermética</li>
+                    </ul>
+                    <a href="#contato" class="product-cta">Solicitar Orçamento →</a>
+                </div>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <div style="font-size: 3rem;">⚙️</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-tag">Esgoto Trituradora</span>
+                    <h3>Sulzer Piranha</h3>
+                    <p>Sistema triturador para bombeamento de esgoto pressurizado.</p>
+                    <ul>
+                        <li>Sistema de corte exclusivo</li>
+                        <li>Bombeia a longas distâncias</li>
+                        <li>Tubulação de descarga reduzida</li>
+                    </ul>
+                    <a href="#contato" class="product-cta">Solicitar Orçamento →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Section -->
+    <section class="authority">
+        <div class="authority-content">
+            <h2>180 Anos de História e Inovação</h2>
+            <p>A Sulzer é líder global em engenharia de fluidos. As mesmas bombas que protegem grandes cidades e indústrias agora estão disponíveis para proteger o seu patrimônio.</p>
+        </div>
+    </section>
+
+    <!-- Contact / Lead Gen -->
+    <section class="contact-section" id="contato">
+        <div class="contact-text">
+            <h2>Encontre a Bomba Certa para Você</h2>
+            <p>Seja você um proprietário querendo proteger sua casa, ou um instalador buscando o melhor equipamento para seu cliente, nós temos a solução.</p>
+            <br>
+            <p><strong>Preencha o formulário para receber:</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px; color: #555;">
+                <li>Catálogo completo da linha DCWW</li>
+                <li>Indicação do distribuidor mais próximo</li>
+                <li>Contato técnico especializado</li>
+            </ul>
+        </div>
+
+        <div class="contact-form">
+            <form onsubmit="alert('Obrigado pelo interesse! Esta é uma demonstração, nenhum dado foi enviado.'); return false;">
+                <div class="form-group">
+                    <label>Seu Nome</label>
+                    <input type="text" placeholder="Nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label>Seu E-mail</label>
+                    <input type="email" placeholder="email@exemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Perfil</label>
+                    <select>
+                        <option>Sou Proprietário (Uso residencial)</option>
+                        <option>Sou Instalador / Encanador</option>
+                        <option>Sou Revendedor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Interesse Principal</label>
+                    <select>
+                        <option>Drenagem de Água de Chuva</option>
+                        <option>Esgoto Doméstico</option>
+                        <option>Conhecer toda a linha</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Receber Contato</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Sulzer Ltd. Todos os direitos reservados. <br>Soluções Flow Equipment para o mercado doméstico.</p>
+    </footer>
+
+</body>
+</html>
